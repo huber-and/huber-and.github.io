@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padel Americano für 5 Spieler</title>
+<meta name="description" content="Spielregeln und Spielplan für ein Americano mit fünf Anfängern und fester Punktzahl pro Runde.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127934;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg:        #EEF2F1;
+    --surface:   #FFFFFF;
+    --surface-2: #E3EBE9;
+    --ink:       #0F262B;
+    --muted:     #536E6E;
+    --line:      #CCD9D7;
+    --line-soft: #DEE7E5;
+    --accent:    #0E6E72;
+    --accent-2:  #0A4F52;
+    --accent-soft:#D9EAE8;
+    --ball:      #BBD137;
+    --pause:     #E9EDD0;
+
+    --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --f-body:    "Source Serif 4", Georgia, "Times New Roman", serif;
+    --f-mono:    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #0B1618;
+      --surface:   #112124;
+      --surface-2: #172C2F;
+      --ink:       #E4EDEA;
+      --muted:     #90A9A7;
+      --line:      #24393C;
+      --line-soft: #1B2E31;
+      --accent:    #5CC5C0;
+      --accent-2:  #8FD9D3;
+      --accent-soft:#123539;
+      --ball:      #C6DE45;
+      --pause:     #2A3315;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:        #0B1618;
+    --surface:   #112124;
+    --surface-2: #172C2F;
+    --ink:       #E4EDEA;
+    --muted:     #90A9A7;
+    --line:      #24393C;
+    --line-soft: #1B2E31;
+    --accent:    #5CC5C0;
+    --accent-2:  #8FD9D3;
+    --accent-soft:#123539;
+    --ball:      #C6DE45;
+    --pause:     #2A3315;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 clamp(16px, 3.5vw, 56px);
+  }
+
+  .wrap { padding-block: 56px 72px; }
+
+  h1, h2, h3, .eyebrow { font-family: var(--f-display); }
+
+  h1 {
+    font-size: clamp(2.1rem, 6vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 3.4vw, 1.7rem);
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h3 { font-size: 1.05rem; line-height: 1.25; font-weight: 600; margin: 0 0 8px; }
+
+  p { margin: 0 0 1em; }
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 600; }
+
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+
+  .lede { font-size: 1.19rem; line-height: 1.5; margin: 0 0 22px; max-width: 60ch; }
+
+  header.page { margin-bottom: 44px; }
+
+  /* ---- facts strip ---- */
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .facts div {
+    flex: 1 1 11rem;
+    padding: 12px 16px 12px 0;
+  }
+  .facts dt {
+    font-family: var(--f-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 2px 0 0;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .facts { margin: 0; }
+
+  /* ---- layout ---- */
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 62rem) { .cols { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+
+  .chapter-head {
+    border-top: 2px solid var(--ink);
+    padding-top: 12px;
+    margin-bottom: 22px;
+  }
+
+  section + section { margin-top: 44px; }
+
+  ul.rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  ul.rules > li { position: relative; padding-left: 22px; }
+  ul.rules > li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0.68em;
+    width: 7px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 14px 18px;
+    margin-top: 22px;
+  }
+  .callout .k {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .callout p { font-size: 1rem; }
+
+  /* ---- tables ---- */
+  .table-hold { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+  thead th {
+    font-family: var(--f-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+
+  table.plan td.round {
+    font-family: var(--f-mono);
+    font-weight: 600;
+    color: var(--accent);
+    width: 3.2rem;
+  }
+  table.plan td.vs { color: var(--muted); font-family: var(--f-mono); font-size: 0.8rem; padding-inline: 4px; text-align: center; width: 2rem; }
+  table.plan td.team { font-weight: 600; white-space: nowrap; }
+  table.plan td.pause { background: var(--pause); white-space: nowrap; }
+  table.plan td.score { font-family: var(--f-mono); color: var(--muted); white-space: nowrap; }
+
+  table.tally td.name { font-weight: 600; white-space: nowrap; }
+  table.tally td.cell { text-align: center; min-width: 3.4rem; height: 2.6rem; border-left: 1px solid var(--line-soft); }
+  table.tally td.cell.is-pause {
+    background: var(--pause);
+    font-family: var(--f-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  table.tally td.sum { border-left: 2px solid var(--line); min-width: 4.2rem; }
+  table.tally thead th.c { text-align: center; }
+
+  .note { font-size: 0.92rem; color: var(--muted); margin-top: 12px; }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--f-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .blank { display:inline-block; width:7rem; border-bottom:1px solid var(--line); margin-left:.4rem; vertical-align:baseline; }
+  .pdf-link { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--accent, #0E6E72); text-decoration: underline; text-underline-offset: 3px; }
+  @media print { .pdf-link { display: none; } }
+  @media print {
+    body { background: #fff; color: #000; padding: 0 10mm; }
+    .wrap { padding-block: 10mm; }
+    .cols { grid-template-columns: 1fr 1.2fr; gap: 24px; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <p class="eyebrow">Padel · Spielformat</p>
+    <h1>Americano für fünf Spieler</h1>
+    <p class="lede">Alle spielen mit allen und gegen alle, jede Runde mit neuen Partnern. Hier mit fester Punktzahl pro Runde und einem Plan für fünf Spieler (A bis E). Die Namen tragt ihr in der Punktetabelle selbst ein.</p>
+    <dl class="facts">
+      <div><dt>Spieler</dt><dd>5, davon 4 pro Runde</dd></div>
+      <div><dt>Runden</dt><dd>5</dd></div>
+      <div><dt>Punkte pro Runde</dt><dd>16 gesamt</dd></div>
+      <div><dt>Dauer</dt><dd>ca. 50 Minuten</dd></div>
+    </dl>
+  </header>
+
+  <div class="cols">
+
+    <!-- ===== left: how it works ===== -->
+    <div>
+      <section>
+        <div class="chapter-head"><h2>So funktioniert es</h2></div>
+        <ul class="rules">
+          <li>Es spielen immer <strong>2 gegen 2</strong>. Nach jeder Runde wechseln die Partner, sodass jede mit möglichst vielen anderen zusammenspielt und gegen sie.</li>
+          <li>Eine Runde geht bis zu einer <strong>festen Gesamtpunktzahl</strong>. Wir spielen bis 16 Punkte: Sobald beide Teams zusammen 16 Punkte haben, ist die Runde vorbei, zum Beispiel beim Stand 9:7.</li>
+          <li>Gezählt wird <strong>pro Person</strong>. Jede bekommt die Punkte, die ihr Team in der Runde geholt hat. Am Ende gewinnt, wer die meisten Punkte gesammelt hat.</li>
+          <li>Jeder Ballwechsel bringt <strong>einen Punkt</strong>, egal wer aufgeschlagen hat. Es gibt kein Einstand und keinen Vorsprung von zwei Punkten.</li>
+          <li>Der Aufschlag wechselt <strong>alle 2 Punkte</strong> reihum: Team 1 Spieler 1, Team 2 Spieler 1, Team 1 Spieler 2, Team 2 Spieler 2. Bei 16 Punkten schlägt so jede genau 4-mal auf.</li>
+          <li>Nach 8 Punkten können die Teams die <strong>Seiten tauschen</strong>.</li>
+          <li>Bei Gleichstand am Ende teilt ihr euch den Platz.</li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="chapter-head"><h2>Tipps für Anfänger</h2></div>
+        <ul class="rules">
+          <li>Ein einfacher <strong>Unterhand-Aufschlag</strong> diagonal ins Feld reicht völlig.</li>
+          <li>Wer pausiert, <strong>zählt mit</strong> und trägt das Ergebnis in die Tabelle ein. So bleibt jede im Spiel, und es gibt keine Diskussion über den Spielstand.</li>
+          <li>Läuft eine Runde sehr einseitig, spielt locker weiter. Es geht um den Spaß.</li>
+        </ul>
+        <div class="callout">
+          <p><span class="k">Zeitplanung</span>Mit 16 Punkten dauert eine Runde etwa 7 bis 8 Minuten. Mit 2 Minuten Wechsel dazwischen passt der ganze Plan in eine Platzstunde. Wollt ihr länger pro Runde spielen, nehmt 24 Punkte (etwa 10 bis 12 Minuten pro Runde) und bucht 90 Minuten. Die Minutenangaben sind Schätzungen und hängen von der Länge der Ballwechsel ab.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== right: plan and tally ===== -->
+    <div>
+      <section>
+        <div class="chapter-head"><h2>Spielplan</h2></div>
+        <div class="table-hold">
+          <table class="plan">
+            <thead>
+              <tr><th>Runde</th><th>Team 1</th><th></th><th>Team 2</th><th>Pause</th><th>Ergebnis</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="round">1</td><td class="team">B + E</td><td class="vs">vs</td><td class="team">D + C</td><td class="pause">A</td><td class="score">__ : __</td></tr>
+              <tr><td class="round">2</td><td class="team">D + A</td><td class="vs">vs</td><td class="team">C + E</td><td class="pause">B</td><td class="score">__ : __</td></tr>
+              <tr><td class="round">3</td><td class="team">C + B</td><td class="vs">vs</td><td class="team">E + A</td><td class="pause">D</td><td class="score">__ : __</td></tr>
+              <tr><td class="round">4</td><td class="team">E + D</td><td class="vs">vs</td><td class="team">A + B</td><td class="pause">C</td><td class="score">__ : __</td></tr>
+              <tr><td class="round">5</td><td class="team">A + C</td><td class="vs">vs</td><td class="team">B + D</td><td class="pause">E</td><td class="score">__ : __</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Jeder pausiert genau einmal, spielt mit jeder anderen genau einmal zusammen und tritt gegen jede genau zweimal an. Alle spielen vier von fünf Runden, die Summen sind also direkt vergleichbar.</p>
+        <a class="pdf-link" href="americano-spielplan.pdf" download>Spielplan als PDF herunterladen (zum Ausdrucken)</a>
+      </section>
+
+      <section>
+        <div class="chapter-head"><h2>Punktetabelle</h2></div>
+        <div class="table-hold">
+          <table class="tally">
+            <thead>
+              <tr><th>Spieler / Name</th><th class="c">R1</th><th class="c">R2</th><th class="c">R3</th><th class="c">R4</th><th class="c">R5</th><th class="c">Summe</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="name">A <span class="blank"></span></td><td class="cell is-pause">Pause</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell sum"></td></tr>
+              <tr><td class="name">B <span class="blank"></span></td><td class="cell"></td><td class="cell is-pause">Pause</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell sum"></td></tr>
+              <tr><td class="name">C <span class="blank"></span></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell is-pause">Pause</td><td class="cell"></td><td class="cell sum"></td></tr>
+              <tr><td class="name">D <span class="blank"></span></td><td class="cell"></td><td class="cell"></td><td class="cell is-pause">Pause</td><td class="cell"></td><td class="cell"></td><td class="cell sum"></td></tr>
+              <tr><td class="name">E <span class="blank"></span></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell is-pause">Pause</td><td class="cell sum"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Eintragen: Pro Runde bekommt jeder Spieler die Punkte ihres Teams, zum Beispiel 9 bei einem 9:7. Die Summe aus vier Runden entscheidet.</p>
+      </section>
+    </div>
+
+  </div>
+
+  <footer>Spielplan für 5 Personen · 5 Runden · jede Runde bis 16 Gesamtpunkte</footer>
+</div>
+</body>
+</html>
