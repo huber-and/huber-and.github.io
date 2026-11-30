@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andreas Huber</title>
-<meta name="description" content="Open source Java projects by Andreas Huber — tools for Atlassian Confluence and docs-as-code workflows.">
+<meta name="description" content="Open source projects by Andreas Huber — docs-as-code tools for writing, previewing and publishing Antora and AsciiDoc documentation.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9881;</text></svg>">
 <style>
   :root {
@@ -87,13 +87,53 @@
 
   <header>
     <h1>Andreas Huber</h1>
-    <p class="tagline">Java developer. Open source tools for documentation that has to live in two places at once.</p>
+    <p class="tagline">Java developer. Open source tools for docs-as-code: write, preview and publish AsciiDoc documentation.</p>
   </header>
 
   <main>
     <h2>Projects</h2>
 
     <!-- Add further projects by copying one .card block. -->
+    <article class="card">
+      <h3><a href="https://github.com/huber-and/antora-studio">Antora Studio</a></h3>
+      <p>Desktop app to read and edit Antora documentation projects without a site build. Opens a
+         project from its playbook, shows the navigation exactly as Antora builds it, and renders
+         every page live as you type, with cross-references, includes and local PlantUML/C4 diagrams.
+         Click a paragraph in the preview to jump to its source, or switch to the visual editor.</p>
+      <ul class="tags">
+        <li>Electron</li>
+        <li>React</li>
+        <li>TypeScript</li>
+        <li>Antora</li>
+        <li>AsciiDoc</li>
+        <li>PlantUML</li>
+      </ul>
+      <div class="links">
+        <a href="https://github.com/huber-and/antora-studio/releases/latest">Download (macOS, Windows, Linux)</a>
+        <a href="https://github.com/huber-and/antora-studio">Source on GitHub</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3><a href="https://github.com/huber-and/tiptap-asciidoc">tiptap-asciidoc</a></h3>
+      <p>AsciiDoc for the Tiptap/ProseMirror WYSIWYG editor with a source-preserving round trip:
+         change a sentence, and only that sentence's lines change in the file. Everything the
+         editor does not model stays byte for byte. Unchanged round trips are byte-identical on
+         259 real documentation files.</p>
+      <ul class="tags">
+        <li>TypeScript</li>
+        <li>Tiptap</li>
+        <li>ProseMirror</li>
+        <li>Asciidoctor.js</li>
+        <li>WYSIWYG</li>
+      </ul>
+      <div class="links">
+        <a href="https://huber-and.github.io/tiptap-asciidoc/">Live demo</a>
+        <a href="https://github.com/huber-and/tiptap-asciidoc">Source on GitHub</a>
+        <a href="https://www.npmjs.com/package/tiptap-asciidoc">npm</a>
+      </div>
+    </article>
+
     <article class="card">
       <h3><a href="https://github.com/huber-and/atlassian-tools">Atlassian Tools</a></h3>
       <p>Publishes Antora-generated documentation to Confluence Cloud. Maps several local
@@ -122,7 +162,8 @@
     <p>&copy; 2025-2026 Andreas Huber &middot;
        <a href="https://github.com/huber-and">github.com/huber-and</a></p>
     <p>Project source code is licensed under the
-       <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+       <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>
+       (tiptap-asciidoc: <a href="https://opensource.org/license/mit">MIT</a>).</p>
   </footer>
 
 </div>
