@@ -11,6 +11,7 @@ repository under `/<repository>/` and are unaffected by this one.
 | :--- | :--- |
 | `https://huber-and.github.io/` | this repository |
 | `https://huber-and.github.io/atlassian-tools/` | `huber-and/atlassian-tools` |
+| `https://huber-and.github.io/nabuedit/` | `huber-and/nabuedit` |
 
 ## Structure
 
