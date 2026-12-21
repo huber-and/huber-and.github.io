@@ -4,12 +4,13 @@ The entry page for <https://huber-and.github.io/>.
 
 GitHub serves a *user* Pages site from a repository named exactly `<username>.github.io`, at the
 root of the domain. Project Pages — such as the documentation of
-[atlassian-tools](https://github.com/huber-and/atlassian-tools) — are served from their own
+[docs-publisher](https://github.com/huber-and/docs-publisher) — are served from their own
 repository under `/<repository>/` and are unaffected by this one.
 
 | URL | Served from |
 | :--- | :--- |
 | `https://huber-and.github.io/` | this repository |
+| `https://huber-and.github.io/docs-publisher/` | `huber-and/docs-publisher` |
 | `https://huber-and.github.io/atlassian-tools/` | `huber-and/atlassian-tools` |
 | `https://huber-and.github.io/nabuedit/` | `huber-and/nabuedit` |
 
