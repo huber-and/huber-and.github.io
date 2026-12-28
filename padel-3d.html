@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padel-Regeln in 3D</title>
+<meta name="description" content="Was ist beim Padel erlaubt, was verboten? 16 animierte 3D-Szenen zu Aufschlag und Ballwechsel nach dem FIP-Regelwerk.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127934;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg:        #EEF2F1;
+    --surface:   #FFFFFF;
+    --surface-2: #E3EBE9;
+    --ink:       #0F262B;
+    --muted:     #536E6E;
+    --line:      #CCD9D7;
+    --line-soft: #DEE7E5;
+    --accent:    #0E6E72;
+    --accent-2:  #0A4F52;
+    --accent-soft:#D9EAE8;
+    --court:     #2F7C86;
+    --court-box: #4F98A0;
+    --ball:      #BBD137;
+    --warn:      #A8442C;
+    --warn-soft: #F0DED8;
+
+    --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --f-body:    "Source Serif 4", Georgia, "Times New Roman", serif;
+    --f-mono:    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+    --wrap: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #0B1618;
+      --surface:   #112124;
+      --surface-2: #172C2F;
+      --ink:       #E4EDEA;
+      --muted:     #90A9A7;
+      --line:      #24393C;
+      --line-soft: #1B2E31;
+      --accent:    #5CC5C0;
+      --accent-2:  #8FD9D3;
+      --accent-soft:#123539;
+      --court:     #1C555E;
+      --court-box: #2C7079;
+      --ball:      #C6DE45;
+      --warn:      #E58B72;
+      --warn-soft: #38211B;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:        #0B1618;
+    --surface:   #112124;
+    --surface-2: #172C2F;
+    --ink:       #E4EDEA;
+    --muted:     #90A9A7;
+    --line:      #24393C;
+    --line-soft: #1B2E31;
+    --accent:    #5CC5C0;
+    --accent-2:  #8FD9D3;
+    --accent-soft:#123539;
+    --court:     #1C555E;
+    --court-box: #2C7079;
+    --ball:      #C6DE45;
+    --warn:      #E58B72;
+    --warn-soft: #38211B;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 clamp(16px, 3.5vw, 56px);
+  }
+
+  .wrap {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding-block: 56px 72px;
+  }
+
+  /* ---------- type ---------- */
+
+  h1, h2, h3, .eyebrow, .num, .lede { font-family: var(--f-display); }
+
+  h1 {
+    font-size: clamp(2.1rem, 6.4vw, 3.1rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.4rem, 3.6vw, 1.75rem);
+    line-height: 1.14;
+    letter-spacing: -0.018em;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    letter-spacing: -0.006em;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  p { margin: 0 0 1em; }
+  p:last-child { margin-bottom: 0; }
+
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+
+  .lede {
+    font-family: var(--f-body);
+    font-size: 1.19rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 22px;
+  }
+
+  .meta {
+    font-family: var(--f-mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+
+  .ref {
+    font-family: var(--f-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .ref a, .sub a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
+  .ref a:hover, .sub a:hover { color: var(--accent-2); }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+
+  body { margin: 0; }
+  header.page { margin-bottom: 30px; }
+  [hidden] { display: none !important; }
+
+  .stage-grid { display: grid; gap: 22px; }
+  .stage-grid > * { min-width: 0; }
+  @media (min-width: 62rem) {
+    .stage-grid { grid-template-columns: minmax(0, 1fr) 21rem; align-items: start; }
+    .player { position: sticky; top: 16px; }
+  }
+
+  /* ---------- stage ---------- */
+
+  .player { background: var(--surface); border: 1px solid var(--line); scroll-margin-top: 10px; }
+  .stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  @media (max-width: 40rem) { .stage { aspect-ratio: 1 / 1; } }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+  .stage canvas:active { cursor: grabbing; }
+  .stage-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); margin: 0; }
+
+  .mark {
+    position: absolute; left: 0; top: 0;
+    font-family: var(--f-mono); font-size: 0.8rem; font-weight: 600; line-height: 1.3;
+    padding: 5px 9px; color: #fff; background: #0A4F52;
+    white-space: nowrap; pointer-events: none; will-change: transform;
+  }
+  .mark.no { background: #A8442C; }
+  .mark.let { background: #6B5A12; }
+
+  .cams { position: absolute; right: 10px; top: 10px; display: flex; }
+
+  button {
+    font-family: var(--f-mono); font-size: 0.78rem; font-weight: 500; line-height: 1;
+    color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+    min-height: 2.5rem; padding: 0 0.8rem; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+  .cams button + button, .group button + button { margin-left: -1px; }
+  .group { display: flex; }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .controls .play { min-width: 6.6rem; background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); font-weight: 600; }
+  .controls input[type="range"] { flex: 1 1 11rem; min-width: 8rem; height: 2.5rem; margin: 0; accent-color: var(--accent); }
+
+  .steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0 14px 12px; }
+  .steps button { min-height: 2rem; font-size: 0.73rem; background: var(--surface-2); }
+  .steps button.past { border-color: var(--accent); }
+  .steps button.key { font-weight: 600; }
+
+  .info { padding: 18px 18px 20px; border-top: 1px solid var(--line); }
+  .info h2 { margin: 6px 0 10px; }
+  .info p { max-width: 46rem; }
+  .verdict { font-family: var(--f-mono); font-size: 0.8rem; font-weight: 600; color: var(--accent); margin: 0; }
+  .verdict.no { color: var(--warn); }
+  .verdict.let { color: var(--let); }
+  :root { --let: #756012; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --let: #D8C25A; } }
+  :root[data-theme="dark"] { --let: #D8C25A; }
+
+  /* ---------- scene list ---------- */
+
+  .filter { flex-wrap: wrap; margin-bottom: 16px; }
+  .list h3 { margin: 20px 0 6px; }
+  .list ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .list a {
+    display: grid; grid-template-columns: 1.5rem 1fr; gap: 0 8px; padding: 9px 8px 10px;
+    border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; line-height: 1.35; font-size: 1rem;
+  }
+  .list a:hover { background: var(--surface); }
+  .list a[aria-current="true"] { background: var(--accent-soft); }
+  .list .sym { grid-row: span 2; font-family: var(--f-mono); font-weight: 600; color: var(--accent); }
+  .list .sym.no { color: var(--warn); }
+  .list .sym.let { color: var(--let); }
+  .list .v { font-family: var(--f-mono); font-size: 0.73rem; color: var(--muted); }
+
+  .meta { margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <h1>Padel-Regeln in 3D</h1>
+    <p class="lede">Erlaubt oder verboten? Jede Szene zeigt eine Situation und hält im entscheidenden Moment kurz an. Zum Nachlesen: <a href="padel-regeln.html">alle Regeln im Text</a>.</p>
+  </header>
+
+  <main class="stage-grid">
+    <section class="player" id="player" aria-label="3D-Ansicht">
+      <div class="stage" id="stage">
+        <p class="stage-fallback" id="fallback">Die 3D-Ansicht wird geladen …</p>
+        <div class="mark" id="mark" hidden></div>
+        <div class="cams" role="group" aria-label="Kamera">
+          <button type="button" data-cam="seite" aria-pressed="true">Seite</button>
+          <button type="button" data-cam="oben" aria-pressed="false">Oben</button>
+          <button type="button" data-cam="spieler" aria-pressed="false">Spieler</button>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" class="play" id="play">Abspielen</button>
+        <button type="button" id="restart">Von vorn</button>
+        <input type="range" id="time" min="0" max="1000" value="0" aria-label="Zeitleiste">
+        <div class="group" role="group" aria-label="Tempo">
+          <button type="button" data-tempo="1" aria-pressed="false">1×</button>
+          <button type="button" data-tempo="0.5" aria-pressed="true">½×</button>
+          <button type="button" data-tempo="0.2" aria-pressed="false">Zeitlupe</button>
+        </div>
+        <div class="group" role="group" aria-label="Szene wechseln">
+          <button type="button" id="prev">Vorige</button>
+          <button type="button" id="next">Nächste</button>
+        </div>
+      </div>
+      <ol class="steps" id="steps" aria-label="Kontakte des Balls"></ol>
+      <div class="info" id="info" aria-live="polite"></div>
+    </section>
+
+    <nav class="list" aria-label="Szenen">
+      <div class="group filter" role="group" aria-label="Szenen filtern" id="filter">
+        <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
+        <button type="button" data-filter="ok" aria-pressed="false">Erlaubt</button>
+        <button type="button" data-filter="no" aria-pressed="false">Verboten</button>
+        <button type="button" data-filter="let" aria-pressed="false">Let</button>
+      </div>
+      <div id="list"></div>
+    </nav>
+  </main>
+
+  <p class="meta">
+    Ansicht drehen: ziehen. Zoomen: Strg/⌘ und Mausrad oder zwei Finger. Tasten: Leertaste spielt ab, Pfeiltasten links/rechts wechseln die Szene.<br>
+    Platzmaße und Regeln nach <a href="https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf">FIP Rules of Padel</a> (Fassung ab 01.01.2026), sinngemäß dargestellt. Der Ball ist zur besseren Sicht vergrößert, die Flugbahnen sind vereinfacht. Maßgeblich ist das Original.
+  </p>
+</div>
+<noscript><p>Für die 3D-Szenen wird JavaScript benötigt. Alle Regeln stehen auch unter <a href="padel-regeln.html">padel-regeln.html</a>.</p></noscript>
+<script type="module" src="padel-3d.js"></script>
+</body>
+</html>
